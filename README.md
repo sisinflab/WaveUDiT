@@ -4,6 +4,12 @@ Code for our submission to the ASNR-MICCAI **BraTS-2026 Local Synthesis (Inpaint
 
 The task is scored by distortion metrics (SSIM, PSNR, MSE) over the *healthy* sub-region of the mask.
 
+<p align="center">
+  <img src="docs/healthy_attention.gif" alt="Healthy-only attention and the contralateral term on a real BraTS case" width="720">
+</p>
+
+*The submitted model on a real BraTS case, in 3D: a query inside the void attends only to healthy tokens (void keys receive a -inf bias), and a learned Gaussian term around the mirror position adds the contralateral preference. Attention weights are the real ones of the checkpoint.*
+
 ![architecture](docs/architecture.png)
 
 ## Architecture
